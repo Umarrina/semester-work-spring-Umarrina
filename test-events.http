@@ -1,0 +1,56 @@
+### GET all events (пустой список)
+GET http://localhost:8080/events
+
+### POST create a new event
+POST http://localhost:8080/events
+Content-Type: application/json
+
+{
+  "title": "Уборка в парке",
+  "description": "Сбор мусора и посадка деревьев",
+  "startTime": "2026-06-10T10:00:00+03:00",
+  "endTime": "2026-06-10T14:00:00+03:00",
+  "address": "Центральный парк, 1",
+  "maxParticipants": 15
+}
+
+### POST create second event
+POST http://localhost:8080/events
+Content-Type: application/json
+
+{
+  "title": "Помощь в приюте",
+  "description": "Кормление и уборка",
+  "startTime": "2026-07-01T09:00:00+03:00",
+  "endTime": "2026-07-01T13:00:00+03:00",
+  "address": "ул. Ленина, 5",
+  "maxParticipants": 10
+}
+
+### GET all events (now should have 2 items)
+GET http://localhost:8080/events
+
+### GET event by id = 1
+GET http://localhost:8080/events/1
+
+### PUT update event id=1
+PUT http://localhost:8080/events/1
+Content-Type: application/json
+
+{
+  "title": "Уборка в парке (обновлено)",
+  "description": "Расширенный сбор мусора",
+  "startTime": "2026-06-10T10:00:00+03:00",
+  "endTime": "2026-06-10T16:00:00+03:00",
+  "address": "Центральный парк, 1",
+  "maxParticipants": 20
+}
+
+### DELETE event id=2
+DELETE http://localhost:8080/events/2
+
+### GET all events (should have only id=1 left)
+GET http://localhost:8080/events
+
+### GET deleted event (should return 404)
+GET http://localhost:8080/events/2
